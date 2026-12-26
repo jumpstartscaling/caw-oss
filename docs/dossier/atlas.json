@@ -217,5 +217,55 @@
       ]
     }
   ],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1289303899,
+    "repository": "jumpstartscaling/caw-oss",
+    "revision": "c051c7b0b823c6dd6ef250b14c32c0263caf0063",
+    "tree": "960cc84201b61a2bb7d696f27176cae111efa39f",
+    "source": "https://github.com/jumpstartscaling/caw-oss/tree/c051c7b0b823c6dd6ef250b14c32c0263caf0063",
+    "tracked_paths": 45,
+    "operations": [
+      {
+        "operation": "Fetch page content by slug",
+        "source": "https://github.com/jumpstartscaling/caw-oss/blob/c051c7b0b823c6dd6ef250b14c32c0263caf0063/server/db.js#L18-L18",
+        "folder": "https://github.com/jumpstartscaling/caw-oss/tree/c051c7b0b823c6dd6ef250b14c32c0263caf0063/server",
+        "line": 18
+      }
+    ],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification",
+      "Exact-line source review",
+      "Harris evidence tracing"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3",
+      "nl",
+      "sed"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse c051c7b0b823c6dd6ef250b14c32c0263caf0063^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only c051c7b0b823c6dd6ef250b14c32c0263caf0063 | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Read fetch page content by slug",
+        "command": "git show c051c7b0b823c6dd6ef250b14c32c0263caf0063:server/db.js | nl -ba | sed -n '16,20p'"
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "source review",
+    "deployment_verified": false
+  }
 }
